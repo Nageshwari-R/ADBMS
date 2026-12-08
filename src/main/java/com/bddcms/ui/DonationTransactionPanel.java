@@ -1,0 +1,3 @@
+package com.bddcms.ui;
+import com.bddcms.dao.DonationTransactionDAO; import com.bddcms.model.DonationTransaction; import java.time.LocalDate;
+public class DonationTransactionPanel extends EntityPanel { public DonationTransactionPanel(){super("Donation transactions",new String[]{"Transaction ID","Allocation ID","Date (YYYY-MM-DD)","Type","Units","Remarks"},new String[]{"ID","Allocation","Date","Type","Units","Remarks"},()->new DonationTransactionDAO().findAll(),v->{new DonationTransactionDAO().save(new DonationTransaction(Integer.parseInt(v[0]),Integer.parseInt(v[1]),LocalDate.parse(v[2]),v[3],Double.parseDouble(v[4]),v[5]));});}}

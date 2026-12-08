@@ -1,0 +1,3 @@
+package com.bddcms.ui;
+import com.bddcms.dao.DonationCampDAO; import com.bddcms.model.DonationCamp; import com.bddcms.util.DateUtil; import java.time.LocalDate;
+public class DonationCampPanel extends EntityPanel { public DonationCampPanel(){super("Donation camps",new String[]{"Camp ID","Camp name","Date (YYYY-MM-DD)","Location","Organizer"},new String[]{"ID","Name","Date","Location","Organizer"},()->new DonationCampDAO().findAll().stream().map(c->new String[]{""+c.campId(),c.campName(),c.campDate().toString(),c.location(),c.organizer()}).toList(),v->{if(v[0].isBlank()||v[1].isBlank()||v[2].isBlank())throw new IllegalArgumentException("Required fields");new DonationCampDAO().save(new DonationCamp(Integer.parseInt(v[0]),v[1],LocalDate.parse(v[2]),v[3],v[4]));});}}
